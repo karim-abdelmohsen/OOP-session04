@@ -133,6 +133,17 @@ internal class Program
         Console.WriteLine("Express       : " + q7Express.CalculateInsurance().ToString("F2") + " EGP");    // 8.00
         Console.WriteLine("International : " + q7Intl.CalculateInsurance().ToString("F2") + " EGP");      // 31.20
         #endregion
+        #region Question(8)
+        /* Part 02 - Practical - 6. Create DeliveryReport
+           PrintShipment(ITrackable shipment)  : prints the tracking status of any shipment.
+           PrintInsurance(IInsurable shipment) : prints the insurance cost of any shipment.
+        */
+        Console.WriteLine("\n--- Question 8: DeliveryReport ---");
+        StandardShipment q8Standard = new StandardShipment("SH001", "Laptop", 3, 80, new DeliveryAddress("Cairo", "Tahrir Street", 15));
+        DeliveryReport.PrintShipment(q8Standard);    // accepts any ITrackable
+        DeliveryReport.PrintInsurance(q8Standard);   // accepts any IInsurable
+        #endregion
+
 
 
     }
