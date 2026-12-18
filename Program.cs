@@ -143,6 +143,19 @@ internal class Program
         DeliveryReport.PrintShipment(q8Standard);    // accepts any ITrackable
         DeliveryReport.PrintInsurance(q8Standard);   // accepts any IInsurable
         #endregion
+        #region Question(9)
+        /* Part 02 - Practical - 7. Update DeliveryCenter
+           Reuse the existing DeliveryCenter. Add void PrintTrackingStatuses() - it loops through all
+           shipments and prints their tracking status using the ITrackable interface.
+        */
+        Console.WriteLine("\n--- Question 9: DeliveryCenter.PrintTrackingStatuses() ---");
+        DeliveryCenter q9Center = new DeliveryCenter("Demo Center");
+        DeliveryAddress q9Address = new DeliveryAddress("Cairo", "Tahrir Street", 15);
+        q9Center.AddShipment(new StandardShipment("SH001", "Laptop", 3, 80, q9Address));
+        q9Center.AddShipment(new ExpressShipment("SH002", "Mobile Phone", 2, 60, q9Address, 30));
+        q9Center.AddShipment(new InternationalShipment("SH003", "Television", 8, 120, q9Address, "Germany", 100));
+        q9Center.PrintTrackingStatuses();
+        #endregion
 
 
 
