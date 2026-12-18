@@ -68,6 +68,18 @@ internal class Program
         q3Shipment.Description = "   ";       // invalid -> ignored
         Console.WriteLine($"{q3Shipment.TrackingCode} | {q3Shipment.Description} | {q3Shipment.Weight} KG | {q3Shipment.DeliveryFee} EGP | {q3Shipment.Destination.GetFullAddress()}");
         #endregion
+        #region Question(4)
+        /* Part 02 - Practical - 2. Create Abstract Members
+           Inside Shipment, add:
+             - an abstract property: decimal EstimatedCost  (each type calculates its own estimated cost)
+             - an abstract method:   void PrintShipment()   (each type prints its own information)
+        */
+        Console.WriteLine("\n--- Question 4: Abstract Members ---");
+        Shipment q4Shipment = new ExpressShipment("SH-200", "Phone", 2, 60, new DeliveryAddress("Cairo", "Tahrir Street", 15), 30);
+        // The abstract members are called through the Shipment reference, and the Express version runs:
+        Console.WriteLine("EstimatedCost = " + q4Shipment.EstimatedCost + " EGP");
+        q4Shipment.PrintShipment();
+        #endregion
 
 
     }
