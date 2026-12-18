@@ -80,6 +80,26 @@ internal class Program
         Console.WriteLine("EstimatedCost = " + q4Shipment.EstimatedCost + " EGP");
         q4Shipment.PrintShipment();
         #endregion
+        #region Question(5)
+        /* Part 02 - Practical - 3. Update All Shipment Types
+           StandardShipment, ExpressShipment, and InternationalShipment each inherit from the abstract
+           Shipment class and implement EstimatedCost and PrintShipment() using their own calculation
+           and output.
+        */
+        Console.WriteLine("\n--- Question 5: Update All Shipment Types ---");
+        DeliveryAddress q5Address = new DeliveryAddress("Cairo", "Tahrir Street", 15);
+        Shipment[] q5Shipments =
+        {
+            new StandardShipment("SH001", "Laptop", 3, 80, q5Address),                          // 80 + 3x5 = 95
+            new ExpressShipment("SH002", "Mobile Phone", 2, 60, q5Address, 30),                 // 60 + 2x5 + 30 = 100
+            new InternationalShipment("SH003", "Television", 8, 120, q5Address, "Germany", 100) // 120 + 8x5 + 100 = 260
+        };
+        foreach (Shipment item in q5Shipments)
+        {
+            item.PrintShipment();
+            Console.WriteLine();
+        }
+        #endregion
 
 
     }
