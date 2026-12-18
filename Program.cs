@@ -52,6 +52,23 @@ internal class Program
         //    - YES: a class can implement multiple interfaces, e.g.
         //      public class StandardShipment : Shipment, ITrackable, IInsurable
         #endregion
+        #region Question(3)
+        /* Part 02 - Practical - 1. Convert Shipment into an Abstract Class
+           Change the Shipment class into an abstract class. It should still contain, with all
+           validation rules kept: TrackingCode (string), Description (string), Weight (decimal),
+           DeliveryFee (decimal), Destination (DeliveryAddress).
+        */
+        Console.WriteLine("--- Question 3: Abstract Shipment ---");
+        // An abstract class can NOT be instantiated, so this line would not compile (error CS0144):
+        // Shipment wrong = new Shipment("SH-000");
+
+        // But a Shipment variable can hold any child object:
+        Shipment q3Shipment = new StandardShipment("SH-100", "Laptop", 3, 80, new DeliveryAddress("Cairo", "Tahrir Street", 15));
+        q3Shipment.Weight = -5;               // invalid -> ignored (validation kept)
+        q3Shipment.Description = "   ";       // invalid -> ignored
+        Console.WriteLine($"{q3Shipment.TrackingCode} | {q3Shipment.Description} | {q3Shipment.Weight} KG | {q3Shipment.DeliveryFee} EGP | {q3Shipment.Destination.GetFullAddress()}");
+        #endregion
+
 
     }
 }
