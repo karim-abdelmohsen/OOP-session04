@@ -25,5 +25,33 @@ internal class Program
         //       abstract members, without changing the existing code.
         //    4- It enables polymorphism and makes code easier to maintain and reuse.
         #endregion
+        #region Question(2)
+        /* Part 01 - Question 2: Abstract Classes vs. Interfaces
+           a) What is the difference between an Abstract Class and an Interface?
+           b) When would you choose an Interface instead of an Abstract Class?
+           c) Can a class inherit from multiple abstract classes? Can it implement multiple interfaces?
+        */
+
+        // a) Abstract class vs Interface:
+        //    - Abstract class: can contain fields, constructors, properties and methods WITH implementation
+        //      together with abstract members, and access modifiers. It represents a common base ("is-a")
+        //      that shares state and code (e.g. Shipment). A class can inherit from only ONE.
+        //    - Interface: a pure contract (member signatures only: no fields, no constructors). The
+        //      members are public and the implementing class must provide them. It represents a
+        //      capability ("can-do") like ITrackable. A class can implement MANY interfaces.
+        //
+        // b) Choose an Interface when:
+        //    1- Unrelated classes must share the same capability (e.g. a Shipment and a Vehicle can both
+        //       be ITrackable).
+        //    2- A class needs more than one contract (multiple inheritance of behavior).
+        //    3- There is no shared code or state to put in a base class, only a contract.
+        //    4- You want loose coupling and easy testing.
+        //
+        // c) - NO: C# does not support multiple class inheritance, so a class can inherit from only one
+        //      class (abstract or not).
+        //    - YES: a class can implement multiple interfaces, e.g.
+        //      public class StandardShipment : Shipment, ITrackable, IInsurable
+        #endregion
+
     }
 }
