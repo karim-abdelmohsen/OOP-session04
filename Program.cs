@@ -117,6 +117,22 @@ internal class Program
         Console.WriteLine(q6Express.GetTrackingStatus());
         Console.WriteLine(q6Intl.GetTrackingStatus());
         #endregion
+        #region Question(7)
+        /* Part 02 - Practical - 5. Create IInsurable
+           An interface containing: decimal CalculateInsurance();
+             StandardShipment      -> 5% of EstimatedCost
+             ExpressShipment       -> 8% of EstimatedCost
+             InternationalShipment -> 12% of EstimatedCost
+        */
+        Console.WriteLine("\n--- Question 7: IInsurable ---");
+        DeliveryAddress q7Address = new DeliveryAddress("Cairo", "Tahrir Street", 15);
+        IInsurable q7Standard = new StandardShipment("SH001", "Laptop", 3, 80, q7Address);
+        IInsurable q7Express = new ExpressShipment("SH002", "Mobile Phone", 2, 60, q7Address, 30);
+        IInsurable q7Intl = new InternationalShipment("SH003", "Television", 8, 120, q7Address, "Germany", 100);
+        Console.WriteLine("Standard      : " + q7Standard.CalculateInsurance().ToString("F2") + " EGP");   // 4.75
+        Console.WriteLine("Express       : " + q7Express.CalculateInsurance().ToString("F2") + " EGP");    // 8.00
+        Console.WriteLine("International : " + q7Intl.CalculateInsurance().ToString("F2") + " EGP");      // 31.20
+        #endregion
 
 
     }
