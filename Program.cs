@@ -100,6 +100,23 @@ internal class Program
             Console.WriteLine();
         }
         #endregion
+        #region Question(6)
+        /* Part 02 - Practical - 4. Create ITrackable
+           An interface containing: string GetTrackingStatus();
+           Every shipment type implements this interface. Example outputs:
+             Shipment SH001 is Ready.
+             Shipment SH002 is Out for Delivery.
+             Shipment SH003 has been Delivered.
+        */
+        Console.WriteLine("--- Question 6: ITrackable ---");
+        DeliveryAddress q6Address = new DeliveryAddress("Cairo", "Tahrir Street", 15);
+        ITrackable q6Standard = new StandardShipment("SH001", "Laptop", 3, 80, q6Address);
+        ITrackable q6Express = new ExpressShipment("SH002", "Mobile Phone", 2, 60, q6Address, 30);
+        ITrackable q6Intl = new InternationalShipment("SH003", "Television", 8, 120, q6Address, "Germany", 100);
+        Console.WriteLine(q6Standard.GetTrackingStatus());
+        Console.WriteLine(q6Express.GetTrackingStatus());
+        Console.WriteLine(q6Intl.GetTrackingStatus());
+        #endregion
 
 
     }
